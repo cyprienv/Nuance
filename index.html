@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#F3EDE2">
+<meta name="theme-color" content="#FAFAF7">
 <title>NUANCE — la chasse aux couleurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{--bg:#F3EDE2;--fg:#1a1820;--mut:#6f6a75;--acc:#ff5a36;--card:#fffaf2;--line:#1a182014;--t:#ff5a36;--ok:#12a26a}
@@ -30,7 +30,7 @@ button,input{font:inherit;color:inherit}
 
 /* logo */
 .logo{font-weight:800;letter-spacing:-.04em;line-height:.9;font-size:clamp(56px,11vw,150px);display:flex}
-.logo span{display:inline-block;animation:bob 3s ease-in-out infinite;text-shadow:.045em .045em 0 #1a1820}
+.logo span{display:inline-block}
 .logo.sm{font-size:56px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
@@ -199,9 +199,117 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
 .music-btn .eq i:nth-child(2){animation-delay:-.3s}.music-btn .eq i:nth-child(3){animation-delay:-.6s}
 .music-btn.off .eq i{animation:none;height:3px!important;background:var(--mut)}
 @keyframes eq{0%,100%{height:3px}50%{height:14px}}
+
+/* =========================================================
+   STYLE « HOLO Y2K » : papier quadrillé, liquide irisé, mono rétro
+   ========================================================= */
+:root{--bg:#FAFAF7;--fg:#16151b;--mut:#6b6873;--card:#ffffff;--line:#16151b;--acc:#16151b;--ok:#0f9a63;
+  --mono:'Space Mono',ui-monospace,Menlo,monospace;
+  --holo:linear-gradient(100deg,#8ef6ff,#b99cff 17%,#ff9ee5 33%,#ffe08a 50%,#9dffd0 67%,#8ec5ff 83%,#8ef6ff)}
+html,body{background:var(--bg);background-image:linear-gradient(#16151b0d 1px,transparent 1px),linear-gradient(90deg,#16151b0d 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}
+body::before{display:none}
+#app{position:relative;z-index:1}
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+@keyframes holo{to{background-position:200% 0}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.holo{background:var(--holo);background-size:200% 100%;animation:holo 7s linear infinite}
+
+/* coulures irisées */
+.drip{position:absolute;left:0;width:100%;animation:hue 16s linear infinite}
+.drip svg{width:100%;height:100%;display:block}
+.drip.top{top:0}
+.drip.bottom{bottom:0;transform:scaleY(-1)}
+.drip.right{left:auto;right:0;width:52%}
+.drip.left{width:48%}
+/* formes liquides « chrome » */
+.blob{position:absolute;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;
+  background:radial-gradient(circle at 62% 58%,#14093d 0 14%,transparent 40%),
+             conic-gradient(from 210deg,#ff9ee5,#ffe08a,#9dffd0,#8ec5ff,#5b34ff,#14093d,#ff4fb8,#ff9ee5);
+  box-shadow:inset -24px -34px 70px #ffffff80,inset 24px 30px 60px #0003;
+  animation:morph 14s ease-in-out infinite alternate,hue 22s linear infinite}
+.blob::after{content:'';position:absolute;inset:12% 40% 55% 14%;border-radius:50%;background:radial-gradient(#ffffffcc,transparent 70%);filter:blur(6px)}
+@keyframes morph{50%{border-radius:58% 42% 38% 62%/55% 38% 62% 45%;transform:rotate(22deg) scale(1.06)}100%{border-radius:38% 62% 52% 48%/62% 54% 46% 38%;transform:rotate(-12deg)}}
+
+/* typo */
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;font-weight:800;line-height:.82;letter-spacing:-.05em;font-size:clamp(60px,11vw,160px)}
+.logo .lw{background:var(--holo);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(2px 0 0 #16151b) drop-shadow(-2px 0 0 #16151b) drop-shadow(0 2px 0 #16151b) drop-shadow(0 -2px 0 #16151b) drop-shadow(.05em .05em 0 #16151b);animation:holo 6s linear infinite;padding:0 .08em .06em 0}
+.logo .ls{font-family:var(--mono);font-size:.105em;letter-spacing:.32em;font-weight:700;text-transform:uppercase;margin-top:.55em;background:#16151b;color:#fff;padding:.35em .7em}
+.landing .logo{align-items:center}
+.logo.sm{font-size:64px}
+.tag,.or,.badge,.code-mini,.h-ask,.setrow>span,.p-top,.p-timer,.chip .info b,.chip .cno,.rv-head p,.h-scores h1 small,.qrbox .mut,.qrbox .url,.bpos,.p-join label,.music-btn{font-family:var(--mono)}
+.tag{font-size:1rem;color:var(--fg);background:#fff;border:1.5px solid var(--line);padding:.6em 1em}
+.h-ask{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(14px,1.3vw,20px);color:var(--fg);font-weight:700}
+.or{text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}
+
+/* boutons */
+.btn{background:var(--fg);color:#fff;border-radius:999px}
+.btn.ghost{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.btn.acc{color:#fff;border:3px solid transparent;background:linear-gradient(#16151b,#16151b) padding-box,var(--holo) border-box;background-size:auto,200% 100%;animation:holo 5s linear infinite;box-shadow:0 10px 30px -12px #b99cffaa}
+
+/* surfaces : impression nette, fines bordures noires */
+.qrbox,.settings,.pchip,.pcard,.field,.pod .blk,.music-btn{background:#fff;border:1.5px solid var(--line)}
+.qrbox,.settings{border-radius:6px;box-shadow:6px 6px 0 #16151b}
+.qrbox img{border-radius:0;padding:6px}
+.qrbox .codebig{letter-spacing:.08em}
+.settings{gap:12px}
+.seg button{background:#fff;box-shadow:inset 0 0 0 1.5px #16151b33;font-family:var(--mono);font-weight:700}
+.seg button.on{background:var(--fg);color:#fff;box-shadow:none}
+.pchip{border-radius:999px}
+.pchip.done{background:#e7fff3;border-color:var(--ok)}
+.pchip .kick{background:#16151b12}
+.pchip .kick:hover{background:#16151b;color:#fff}
+.field{border-radius:6px}
+.field:focus{box-shadow:4px 4px 0 #16151b}
+.badge{background:#fff;border:2px solid var(--line);border-radius:0;font-weight:700;letter-spacing:.05em}
+.code-mini b{font-family:var(--mono)}
+.chip{border:1.5px solid #16151b;border-radius:10px;box-shadow:8px 8px 0 #16151b}
+.chip .sw{border-radius:5px}
+.chip .info b{letter-spacing:.25em}
+.chip.sm{box-shadow:4px 4px 0 #16151b}
+.rv-head .chip{box-shadow:4px 4px 0 #16151b}
+
+/* manche : tout reste neutre autour de la carte pour ne pas fausser l'œil */
+.h-round{background:radial-gradient(circle at 28% 55%,color-mix(in srgb,var(--t) 22%,transparent),transparent 55%)}
+.timer{background:conic-gradient(#0000 0 calc(var(--p)*360deg),#16151b14 0),conic-gradient(from 0deg,#8ef6ff,#b99cff,#ff9ee5,#ffe08a,#9dffd0,#8ec5ff,#8ef6ff);border:1.5px solid #16151b}
+.timer::before{background:#fff;border:1.5px solid #16151b;inset:12px}
+.timer.hot{background:conic-gradient(#ff4b2b calc(var(--p)*360deg),#16151b14 0)}
+
+/* reveal */
+.reveal{background:none}
+.pcard{border-radius:10px;box-shadow:6px 6px 0 #16151b}
+.pcard .photo{border-radius:4px}
+.pcard .split{border-radius:4px;border:1.5px solid #16151b}
+.pcard .rank{background:#16151b;color:#fff;font-family:var(--mono);border-radius:0}
+.pcard.win{box-shadow:0 0 0 3px #16151b,-18px -12px 44px #ff9ee5cc,18px 14px 44px #8ef6ffcc,0 22px 60px #ffe08acc;transform:scale(1.05)}
+.pcard.win .rank{background:var(--holo);background-size:200% 100%;animation:holo 4s linear infinite;color:#16151b;border:2px solid #16151b}
+.rv-msg{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
+
+/* classement / fin */
+.bar{background:#fff;border:1.5px solid #16151b;height:24px}
+.bar div{border-radius:0}
+.bar-row .dot,.pchip .dot,.pod .av{border:1.5px solid #16151b}
+.pod .blk{border-radius:0;box-shadow:6px 6px 0 #16151b}
+.pod:nth-child(2) .blk{background:var(--holo);background-size:200% 100%;animation:rise .8s cubic-bezier(.2,1.2,.4,1) both,holo 6s linear infinite}
+body[data-deco=end] .h-end{padding-top:17vh}
+body[data-deco=reveal] .reveal{padding-bottom:16vh}
+
+/* téléphone */
+.p-wrap{background:none}
+body[data-deco=phone] .p-wrap{padding-top:calc(13vh + env(safe-area-inset-top))}
+.p-timer{background:#fff;border:1.5px solid #16151b}
+.p-timer.hot{background:#ff4b2b;color:#fff;border-color:#ff4b2b}
+.sent-check{border:2px solid #16151b;box-shadow:5px 5px 0 #16151b}
+.rankbig{color:transparent;background:var(--holo);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:holo 6s linear infinite;filter:drop-shadow(1.5px 0 0 #16151b) drop-shadow(-1.5px 0 0 #16151b) drop-shadow(0 1.5px 0 #16151b) drop-shadow(0 -1.5px 0 #16151b) drop-shadow(4px 4px 0 #16151b);padding:0 .06em}
+.compare{border:1.5px solid #16151b;border-radius:6px}
+.shutter{border-color:#fff;background:var(--holo);background-size:200% 100%;animation:holo 5s linear infinite;box-shadow:0 0 0 3px #16151b}
+.overlay{background:#FAFAF7ee}
+.music-btn{border-radius:999px;box-shadow:4px 4px 0 #16151b;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.music-btn .eq i{background:#16151b}
 </style>
 </head>
 <body>
+<div id="deco"></div>
 <div id="app"></div>
 <script>
 /* =========================================================
@@ -270,9 +378,51 @@ function textOn(hex){ const [r,g,b]=hexToRgb(hex); return (0.299*r+0.587*g+0.114
 function chip(hex,name,no,cls=''){
   return `<div class="chip ${cls}"><div class="sw" style="background:${hex}"></div><div class="info"><b>NUANCE</b><span class="cname">${esc(name)}</span><span class="cno">N° ${String(no).padStart(3,'0')} · ${hex}</span></div></div>`;
 }
+
+/* ---------- décor holographique ---------- */
+function dripSVG(seed=7, layers=5){
+  let r = seed*7919 % 233280;
+  const rnd = () => (r = (r*9301 + 49297) % 233280) / 233280;
+  const drips = []; let x = -10;
+  while(x < 1000){ const w = 34 + rnd()*80, L = 18 + rnd()*150; drips.push({cx:x+w/2, w, L}); x += w + 8 + rnd()*55; }
+  const path = k => {
+    const b = 34 - k*6;
+    let d = `M-20,-20 H1020 V${b} `;
+    for(let i=drips.length-1;i>=0;i--){
+      const {cx,w,L} = drips[i], l = Math.max(0, L - k*20), ww = Math.max(6, w - k*9), x1 = cx+ww/2, x0 = cx-ww/2, y = b+l;
+      d += `L${x1.toFixed(1)},${b} C${x1.toFixed(1)},${(b+l*.62).toFixed(1)} ${x1.toFixed(1)},${y.toFixed(1)} ${cx.toFixed(1)},${y.toFixed(1)} C${x0.toFixed(1)},${y.toFixed(1)} ${x0.toFixed(1)},${(b+l*.62).toFixed(1)} ${x0.toFixed(1)},${b} `;
+    }
+    return d + `L-20,${b} Z`;
+  };
+  const stops = ['#8ef6ff','#b99cff','#ff9ee5','#ffe08a','#9dffd0','#8ec5ff'];
+  let defs = '', paths = '';
+  for(let k=0;k<layers;k++){
+    const id = `hg${seed}_${k}`;
+    defs += `<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2=".15" spreadMethod="reflect" gradientTransform="translate(${(k*.09).toFixed(2)},0)">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    paths += `<path d="${path(k)}" fill="url(#${id})" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.2"/>`;
+  }
+  return `<svg viewBox="0 0 1000 220" preserveAspectRatio="none"><defs>${defs}</defs>${paths}</svg>`;
+}
+const blob = (css) => `<div class="blob" style="${css}"></div>`;
+const drip = (cls, h, seed) => `<div class="drip ${cls}" style="height:${h}">${dripSVG(seed)}</div>`;
+const DECO = {
+  landing: () => drip('top','24vh',3) + blob('width:38vw;height:38vw;right:-12vw;bottom:-14vw') + blob('width:13vw;height:13vw;left:6vw;bottom:8vh;animation-delay:-5s'),
+  lobby:   () => drip('top right','20vh',5) + blob('width:24vw;height:24vw;left:-9vw;bottom:-10vw;animation-delay:-3s'),
+  round:   () => drip('top right','12vh',11),
+  reveal:  () => drip('bottom','15vh',8),
+  scores:  () => drip('top right','16vh',13) + blob('width:18vw;height:18vw;right:-6vw;bottom:-6vw'),
+  end:     () => drip('top','16vh',21) + blob('width:20vw;height:20vw;left:-7vw;bottom:-7vw') + blob('width:16vw;height:16vw;right:-5vw;bottom:10vh;animation-delay:-6s'),
+  phone:   () => drip('top','12vh',4) + blob('width:46vw;height:46vw;right:-18vw;bottom:-14vw'),
+  none:    () => ''
+};
+function setDeco(mode){
+  if(document.body.dataset.deco === mode) return;
+  document.body.dataset.deco = mode;
+  $('#deco').innerHTML = (DECO[mode]||DECO.none)();
+}
+
 function logo(cls=''){
-  const cols=['#FF5A36','#F2A900','#12B57A','#3B7BFF','#9B4DFF','#F0428F'];
-  return `<div class="logo ${cls}">${'NUANCE'.split('').map((l,i)=>`<span style="color:${cols[i]};animation-delay:${i*.12}s">${l}</span>`).join('')}</div>`;
+  return `<div class="logo ${cls}"><span class="lw">NUANCE</span>${cls==='sm'?'':'<span class="ls">chasse aux couleurs</span>'}</div>`;
 }
 const ordinal = n => n===1 ? '1er' : n+'e';
 
@@ -371,6 +521,7 @@ function fanfare(){ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,
    ACCUEIL
    ========================================================= */
 function landing(err=''){
+  setDeco('landing');
   app.innerHTML = `<div class="landing">
     ${logo()}
     <p class="tag">La chasse aux couleurs. L'écran annonce une teinte, vous la trouvez autour de vous, vous la prenez en photo. L'œil le plus affûté gagne.</p>
@@ -536,11 +687,11 @@ function renderLobby(partial=false){
     $('#startBtn').disabled = !ps.some(online);
     return;
   }
+  setDeco('lobby');
   const seg = (id,vals,cur,fmt) => `<div class="seg" id="${id}">${vals.map(v=>`<button data-v="${v}" class="${v===cur?'on':''}">${fmt(v)}</button>`).join('')}</div>`;
   app.innerHTML = `<div class="lobby">
     <div class="lobby-left">
       ${logo()}
-      <p class="tag" style="text-align:left">La chasse aux couleurs.</p>
       <div class="qrbox">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=${encodeURIComponent(joinUrl())}" alt="QR code">
         <div><div class="mut">Code de la partie</div><div class="codebig">${H.code}</div><div class="url">${esc(joinUrl())}</div></div>
@@ -583,6 +734,7 @@ function startRound(){
 function statusChips(){ return playersArr().filter(p=>online(p)||p.sub).map(p=>pchip(p, p.sub?'done':'', p.sub?' ✓':'', true)).join(''); }
 
 function renderRound(){
+  setDeco('round');
   const t = H.target;
   document.documentElement.style.setProperty('--t', t.hex);
   app.innerHTML = `<div class="h-round">
@@ -631,6 +783,7 @@ function endRound(){
 }
 
 function renderReveal(subs){
+  setDeco('reveal');
   const t = H.target;
   const none = playersArr().filter(p=>!p.sub && online(p));
   const all = [...subs, ...none];
@@ -678,6 +831,7 @@ function renderReveal(subs){
 }
 
 function renderScores(){
+  setDeco('scores');
   H.revealTimers.forEach(clearTimeout);
   if(H.phase==='reveal'){ H.phase='scores'; musicVol(); playersArr().forEach(p => send(p.conn, p.result)); }
   const ps = playersArr().sort((a,b)=>b.score-a.score);
@@ -701,6 +855,7 @@ function endMsg(p){
 }
 
 function renderEnd(){
+  setDeco('end');
   H.phase = 'end'; musicVol();
   document.documentElement.style.setProperty('--t', '#ff5a36');
   const ps = playersArr().sort((a,b)=>b.score-a.score);
@@ -741,6 +896,7 @@ function saveSession(){ store.set('nuance-session', JSON.stringify({ code:P.code
 function readSession(){ try{ return JSON.parse(store.get('nuance-session')||'null'); }catch(e){ return null; } }
 
 function playerJoin(code, err=''){
+  setDeco('phone');
   P.code = code; P.want = false; P.stage = '';
   stopCamera(); hideLost();
   const saved = store.get('nuance-name') || '';
@@ -772,6 +928,7 @@ function playerJoin(code, err=''){
 async function wakeLock(){ try{ if('wakeLock' in navigator && document.visibilityState==='visible') P.wake = await navigator.wakeLock.request('screen'); }catch(e){} }
 
 function pWait(title, sub, emoji='🎨'){
+  setDeco('phone');
   P.stage = '';
   app.innerHTML = `<div class="p-wrap"><div class="p-mid"><div style="font-size:4rem">${emoji}</div><h2>${title}</h2><p class="p-hint">${sub}</p></div>
     <div class="p-hint" style="font-size:.85rem">${esc(P.name)} · partie ${esc(P.code)}</div></div>`;
@@ -912,6 +1069,7 @@ function stopPTimer(){ clearInterval(P.timer); }
 const pTop = () => `<div class="p-top"><span>Manche ${P.round}/${P.total}</span><span class="p-timer" id="pt"></span></div>`;
 
 function pRound(){
+  setDeco('none');
   P.stage = ''; setT(P.target.hex);
   const t = P.target;
   app.innerHTML = `<div class="p-wrap">${pTop()}
@@ -929,6 +1087,7 @@ function stopCamera(){
 }
 
 async function pCamera(){
+  setDeco('none');
   P.stage = 'camera'; setT('#444');
   const t = P.target;
   app.innerHTML = `<div class="p-wrap">${pTop()}
@@ -1007,6 +1166,7 @@ function onPhoto(e){
 }
 
 function pPicker(){
+  setDeco('none');
   P.stage = 'picker'; setT('#444');
   const t = P.target;
   app.innerHTML = `<div class="p-wrap">${pTop()}
@@ -1078,6 +1238,7 @@ function sendPick(){
 }
 
 function pSent(){
+  setDeco('phone');
   P.stage = '';
   app.innerHTML = `<div class="p-wrap">${pTop()}<div class="p-mid"><div class="sent-check">✓</div><h2>Photo envoyée !</h2>
     <p class="p-hint">Patiente pendant que les autres cherchent…<br>Le reveal arrive sur l'écran.</p></div></div>`;
@@ -1085,6 +1246,7 @@ function pSent(){
 }
 
 function pResult(d){
+  setDeco('phone');
   stopPTimer(); P.stage = '';
   if(d.none){ pWait('Pas de photo cette fois','Total : '+d.total+' pts. '+(d.last?'Regarde l\'écran pour la suite !':'Prépare-toi pour la prochaine manche.'),'😴'); return; }
   setT(d.hex);
@@ -1099,6 +1261,7 @@ function pResult(d){
 }
 
 function pEnd(d){
+  setDeco('phone');
   stopPTimer(); P.stage = ''; setT(d.rank===1?'#FFC531':'#ff5a36');
   const e = d.rank===1?'🏆':d.rank===2?'🥈':d.rank===3?'🥉':'🎨';
   app.innerHTML = `<div class="p-wrap"><div class="p-mid"><div style="font-size:5rem">${e}</div>
